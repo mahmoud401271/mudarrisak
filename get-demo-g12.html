@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مدرّسك | النسخة التجريبية</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#2a1a0e 0%,#4a2f16 55%,#6b4a1f 100%);min-height:100vh;color:#f7ecd7;display:flex;flex-direction:column;align-items:center;padding:24px 16px 40px}
+.wrap{width:100%;max-width:480px}
+.brand{text-align:center;margin:18px 0 8px}
+.brand h1{font-size:44px;color:#e9c46a;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.brand p{color:#d9b96a;margin-top:6px;font-size:15px}
+.card{background:rgba(255,250,238,.97);color:#3a2a14;border-radius:20px;padding:24px 20px;margin-top:18px;box-shadow:0 12px 30px rgba(0,0,0,.35);border:1px solid #d9b96a}
+.card h2{font-size:20px;color:#6b4a1f;margin-bottom:14px;text-align:center}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font-size:19px;font-weight:700;padding:15px 12px;border-radius:14px;margin:12px 0;border:none;cursor:pointer}
+.btn-gold{background:linear-gradient(180deg,#e9c46a,#c9932e);color:#2a1a0e;box-shadow:0 4px 0 #8f6517}
+.btn-gold:active{transform:translateY(2px);box-shadow:none}
+.btn-line{background:transparent;color:#6b4a1f;border:2px solid #c9932e;font-size:16px;font-weight:600}
+.steps{background:#f6ead0;border-radius:14px;padding:14px 16px;margin-top:14px}
+.steps h3{font-size:16px;color:#6b4a1f;margin-bottom:8px}
+.steps ol{padding-right:20px;line-height:1.9;font-size:15px}
+.dl-alt{display:none;font-size:14px;text-align:center;margin:2px 0 4px;line-height:1.8;background:#fff4d6;border:1px solid #e2c167;border-radius:10px;padding:8px 10px;color:#5a4118}
+.dl-alt a{color:#8f6517;font-weight:700;word-break:break-all}
+.note{margin-top:14px;background:#fff4d6;border:1px solid #e2c167;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.8;color:#5a4118}
+.switch{display:flex;gap:10px;margin-top:16px}
+.switch button{flex:1;padding:11px;border-radius:12px;border:2px solid #c9932e;background:#fffdf6;color:#6b4a1f;font-size:15px;font-weight:600;cursor:pointer}
+.switch button.on{background:linear-gradient(180deg,#e9c46a,#c9932e);color:#2a1a0e}
+.hidden{display:none}
+.footer{margin-top:22px;text-align:center;font-size:13px;color:#d9b96a}
+.badge{display:inline-block;background:#6b4a1f;color:#f7ecd7;font-size:13px;border-radius:20px;padding:4px 14px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <h1>مدرّسك</h1>
+    <p>رفيقك في المراجعة والاستعداد للاختبارات</p>
+  </div>
+  <div class="card">
+    <div style="text-align:center"><span class="badge">النسخة التجريبية المجانية | الصف 12</span></div>
+    <h2>جرّب التطبيق على جهازك</h2>
+
+    <div id="android">
+      <a class="btn btn-gold" id="dlbtn" href="mudarrisak-g12-demo.apk" type="application/vnd.android.package-archive" rel="noopener" download onclick="dlTap();return true;">تحميل النسخة التجريبية للأندرويد (APK)</a>
+      <div class="dl-alt" style="display:block">اضغط الزر وانتظر ثواني حتى يكتمل التحميل، ثم افتح الملف وثبّته.</div>
+      <div class="dl-alt" id="dlmsg">إذا لم يبدأ التحميل خلال ثوان، اضغط «مشكلة في التحميل؟» بالأسفل.</div>
+      <details style="margin:10px 0"><summary style="cursor:pointer;font-size:14px;color:#555">مشكلة في التحميل؟</summary>
+      <a class="btn btn-gold" id="chromebtn" href="intent://mahmoud401271.github.io/mudarrisak/get-demo-g12.html#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fmahmoud401271.github.io%2Fmudarrisak%2Fget-demo-g12.html;end">فتح الصفحة في كروم (الأفضل من واتساب)</a>
+      <input id="lnk" type="text" readonly value="https://mahmoud401271.github.io/mudarrisak/mudarrisak-g12-demo.apk" onfocus="this.select()" onclick="this.select()" style="width:100%;direction:ltr;text-align:center;padding:10px;margin:8px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:8px">
+      <button class="btn btn-line" type="button" onclick="cpy()" style="width:100%">نسخ رابط التحميل</button>
+      <div class="dl-alt" id="cpmsg" style="display:none">تم النسخ. افتح كروم والصق الرابط في شريط العنوان.</div>
+      <a class="btn btn-line" href="https://mahmoud401271.github.io/mudarrisak/mudarrisak-g12-demo.apk" type="application/vnd.android.package-archive" rel="noopener" download>تحميل مباشر (رابط بديل)</a>
+      <a class="btn btn-line" href="mudarrisak-g12-demo.apk.zip" download>تحميل كملف مضغوط ZIP (إن منع المتصفح ملف APK)</a>
+      <div class="dl-alt" style="display:block;direction:ltr;text-align:center;word-break:break-all"><b>رابط مباشر للنسخ:</b><br><span dir="ltr" style="user-select:all">https://mahmoud401271.github.io/mudarrisak/mudarrisak-g12-demo.apk</span><br>انسخه والصقه في متصفح كروم.</div>
+      </details>
+      
+      <div class="steps">
+        <h3>خطوات التثبيت على أندرويد:</h3>
+        <ol>
+          <li>اضغط زر التحميل وانتظر اكتمال الملف.</li>
+          <li>افتح الملف من إشعارات التحميل أو من مدير الملفات.</li>
+          <li>إذا ظهرت رسالة الحماية، اسمح بالتثبيت من هذا المصدر (مصادر غير معروفة) من الإعدادات.</li>
+          <li>إذا ظهرت رسالة تعارض أثناء التثبيت فتوقف ولا تحذف النسخة القديمة؛ حذفها يمحو تقدمك وبياناتك. تواصل مع المعلم أ/ محمود أباظة قبل أي حذف.</li>
+          <li>اضغط «تثبيت» ثم افتح التطبيق.</li>
+        </ol>
+      </div>
+      <div class="note">إذا فتحت الصفحة من واتساب أو تيليجرام ولم يبدأ التحميل: من قائمة النقاط ⋮ أعلى الشاشة اختر «فتح في المتصفح» (Chrome) ثم اضغط زر التحميل، فمتصفح التطبيقات يمنع تحميل الملفات.</div>
+    </div>
+    </div>
+
+    <div id="ios" class="hidden">
+      <a class="btn btn-gold" href="https://mahmoud401271.github.io/mudarrisak/demo-g12.html">افتح النسخة التجريبية الآن</a>
+      <div class="steps">
+        <h3>لتثبيتها على الآيفون كتطبيق:</h3>
+        <ol>
+          <li>افتح الرابط في متصفح سفاري.</li>
+          <li>اضغط زر المشاركة (المربع والسهم) أسفل الشاشة.</li>
+          <li>اختر «إضافة إلى الشاشة الرئيسية».</li>
+          <li>ستظهر على شاشتك وتعمل كأي تطبيق.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="note">
+      النسخة التجريبية مجانية وفيها جزء من المحتوى لتجربة التطبيق. للنسخة الكاملة بكل الدروس والأسئلة تواصل مع إعداد أ/ محمود أباظة.
+    </div>
+
+    <div class="switch">
+      <button id="bAndroid" onclick="show('android')">أندرويد</button>
+      <button id="bIos" onclick="show('ios')">آيفون</button>
+    </div>
+  </div>
+  <div class="footer">إعداد أ/ محمود أباظة</div>
+</div>
+<script>
+function cpy(){var i=document.getElementById('lnk');i.select();i.setSelectionRange(0,999);var ok=false;try{ok=document.execCommand('copy')}catch(e){}if(!ok&&navigator.clipboard){navigator.clipboard.writeText(i.value);ok=true}var m=document.getElementById('cpmsg');m.style.display='block';if(!ok)m.textContent='اضغط مطولا على الرابط أعلاه واختر نسخ، ثم الصقه في كروم.';}
+function dlTap(){var m=document.getElementById('dlmsg');if(m)m.style.display='block';}
+function show(w){
+  document.getElementById('android').classList.toggle('hidden',w!=='android');
+  document.getElementById('ios').classList.toggle('hidden',w!=='ios');
+  document.getElementById('bAndroid').classList.toggle('on',w==='android');
+  document.getElementById('bIos').classList.toggle('on',w==='ios');
+}
+var ua=navigator.userAgent||'';
+if(/android/i.test(ua))show('android');
+else if(/iphone|ipad|ipod/i.test(ua))show('ios');
+else show('android');
+</script>
+</body>
+</html>
